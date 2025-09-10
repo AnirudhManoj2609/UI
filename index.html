@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Layout Patterns</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .navbar {
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .diagonal-img {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: #0d6efd;
+            color: white;
+        }
+        
+        footer {
+            padding: 40px 0;
+        }
+        
+        .pattern-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .pattern-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #0d6efd;
+            border-radius: 2px;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .sidebar {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+        }
+        
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar-example">
+    <!-- Navigation -->
+    <nav id="navbar-example" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-layout-wtf me-2"></i>Bootstrap Layouts
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#center-stage">Center Stage</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#grid-equals">Grid of Equals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#module-tabs">Module Tabs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accordion">Accordion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#collapsible-panels">Collapsible Panels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#diagonal-balance">Diagonal Balance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#liquid-layout">Liquid Layout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Center Stage Layout -->
+    <section id="center-stage" class="bg-primary text-white">
+        <div class="container">
+            <h2 class="pattern-title text-white">Center Stage Layout</h2>
+            <div class="d-flex justify-content-center align-items-center min-vh-100">
+                <div class="text-center">
+                    <h1 class="display-3 fw-bold mb-4">Welcome to Our Platform</h1>
+                    <p class="lead mb-5">We provide innovative solutions to transform your business and boost productivity</p>
+                    <button class="btn btn-light btn-lg cta-button px-4 py-2">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid of Equals -->
+    <section id="grid-equals" class="bg-light">
+        <div class="container">
+            <h2 class="pattern-title">Grid of Equals</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Web Design">
+                        <div class="card-body">
+                            <h5 class="card-title">Web Design</h5>
+                            <p class="card-text">Custom website designs that reflect your brand and convert visitors into customers.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Digital Marketing">
+                        <div class="card-body">
+                            <h5 class="card-title">Digital Marketing</h5>
+                            <p class="card-text">Comprehensive digital marketing strategies to grow your online presence.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="App Development">
+                        <div class="card-body">
+                            <h5 class="card-title">App Development</h5>
+                            <p class="card-text">Native and cross-platform mobile applications built with cutting-edge technology.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Cloud Solutions">
+                        <div class="card-body">
+                            <h5 class="card-title">Cloud Solutions</h5>
+                            <p class="card-text">Scalable cloud infrastructure to support your business growth and data needs.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module Tabs -->
+    <section id="module-tabs">
+        <div class="container">
+            <h2 class="pattern-title">Module Tabs</h2>
+            <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="about-tab" data-bs-toggle="tab" data-bs-target="#about" type="button" role="tab" aria-controls="about" aria-selected="true">About Us</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="services-tab" data-bs-toggle="tab" data-bs-target="#services" type="button" role="tab" aria-controls="services" aria-selected="false">Services</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">Contact</button>
+                </li>
+            </ul>
+            <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                <div class="tab-pane fade show active" id="about" role="tabpanel" aria-labelledby="about-tab">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2010, we started as a small team of developers with a passion for creating digital solutions. Today, we're a full-service digital agency with clients across the globe.</p>
+                    <p>Our mission is to empower businesses through technology, design, and innovation. We believe in building long-term relationships with our clients based on trust and results.</p>
+                </div>
+                <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="services-tab">
+                    <h3>What We Offer</h3>
+                    <ul>
+                        <li>Custom Web Development</li>
+                        <li>Mobile App Development</li>
+                        <li>UI/UX Design</li>
+                        <li>Digital Marketing</li>
+                        <li>E-commerce Solutions</li>
+                        <li>Cloud Infrastructure</li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                    <h3>Get In Touch</h3>
+                    <p>We'd love to hear from you. Here's how you can reach us:</p>
+                    <address>
+                        <strong>Digital Solutions Inc.</strong><br>
+                        123 Tech Street<br>
+                        San Francisco, CA 94103<br>
+                        <i class="bi bi-telephone"></i> (123) 456-7890<br>
+                        <i class="bi bi-envelope"></i> info@example.com
+                    </address>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion -->
+    <section id="accordion" class="bg-light">
+        <div class="container">
+            <h2 class="pattern-title">Accordion FAQ</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            How long does a typical web project take?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            The timeline for a web project varies based on complexity. A simple brochure website typically takes 4-6 weeks, while a more complex e-commerce platform can take 3-6 months. We provide a detailed project timeline after our initial consultation.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Do you provide ongoing support after project completion?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, we offer several ongoing support packages to meet your needs. These include regular updates, security monitoring, performance optimization, and technical support. We believe in building long-term relationships with our clients.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            What is your approach to responsive design?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We follow a mobile-first approach to responsive design. This means we design for the smallest screens first and then progressively enhance the experience for larger screens. We test on a wide range of devices to ensure compatibility and optimal user experience across all platforms.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collapsible Panels -->
+    <section id="collapsible-panels">
+        <div class="container">
+            <h2 class="pattern-title">Collapsible Panels</h2>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="sidebar">
+                        <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                            <a class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">
+                                <i class="bi bi-house-door me-2"></i> Home
+                            </a>
+                            <a class="nav-link" id="v-pills-dashboard-tab" data-bs-toggle="pill" href="#v-pills-dashboard" role="tab" aria-controls="v-pills-dashboard" aria-selected="false">
+                                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                            </a>
+                            <a class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">
+                                <i class="bi bi-chat-dots me-2"></i> Messages
+                            </a>
+                            <a class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">
+                                <i class="bi bi-gear me-2"></i> Settings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="tab-content" id="v-pills-tabContent">
+                        <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                            <h3>Home Dashboard</h3>
+                            <p>Welcome to your personalized dashboard. Here you can get an overview of your account and recent activity.</p>
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="card mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Recent Activity</h5>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Logged in 15 minutes ago</li>
+                                                <li class="list-group-item">Updated profile information</li>
+                                                <li class="list-group-item">Completed security check</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Quick Stats</h5>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Projects: 12</li>
+                                                <li class="list-group-item">Messages: 5 unread</li>
+                                                <li class="list-group-item">Storage: 2.5GB of 10GB used</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab">
+                            <h3>Advanced Dashboard</h3>
+                            <p>This section provides detailed analytics and reporting for your account.</p>
+                            <div class="alert alert-info mt-3">
+                                <i class="bi bi-info-circle me-2"></i> Your monthly report will be generated on the first of next month.
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+                            <h3>Message Center</h3>
+                            <p>View and manage your messages here.</p>
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Inbox (5 unread)</h5>
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action active">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Project Update</h6>
+                                                <small>Today</small>
+                                            </div>
+                                            <p class="mb-1">The client has reviewed the initial designs...</p>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">Team Meeting</h6>
+                                                <small>Yesterday</small>
+                                            </div>
+                                            <p class="mb-1">Reminder about tomorrow's sprint planning...</p>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">
+                            <h3>Account Settings</h3>
+                            <p>Manage your account preferences and security settings.</p>
+                            <form class="mt-3">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email address</label>
+                                    <input type="email" class="form-control" id="email" value="user@example.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">New Password</label>
+                                    <input type="password" class="form-control" id="password" placeholder="Leave blank to keep current">
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="notifications" checked>
+                                    <label class="form-check-label" for="notifications">Enable email notifications</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagonal Balance Layout -->
+    <section id="diagonal-balance" class="bg-light">
+        <div class="container">
+            <h2 class="pattern-title">Diagonal Balance Layout</h2>
+            <div class="row min-vh-100 d-flex align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0 mt-auto">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Innovative Solutions" class="img-fluid diagonal-img">
+                </div>
+                <div class="col-md-6 mb-auto text-md-end">
+                    <h3>Innovative Solutions for Modern Businesses</h3>
+                    <p>We leverage cutting-edge technology to deliver solutions that drive growth and efficiency. Our approach combines creativity with technical excellence to solve complex business challenges.</p>
+                    <p>With years of industry experience, our team is equipped to handle projects of any scale, ensuring quality results that exceed expectations.</p>
+                    <button class="btn btn-primary mt-3">Explore Our Work</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liquid Layout -->
+    <footer id="liquid-layout" class="bg-dark text-white">
+        <div class="container-fluid">
+            <div class="row py-5">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Bootstrap Layouts</h5>
+                    <p>Creating responsive, modern web layouts with Bootstrap 5.</p>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Web Design</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">App Development</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">UI/UX Design</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Documentation</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Tutorials</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Subscribe</h5>
+                    <p>Stay updated with our latest news and offers.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email" aria-label="Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row border-top border-secondary pt-3">
+                <div class="col text-center">
+                    <p class="mb-0">&copy; 2023 Bootstrap Layouts. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add active class to nav links when scrolled
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Change navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark');
+            } else {
+                navbar.classList.remove('bg-dark');
+            }
+        });
+    </script>
+</body>
+</html>
